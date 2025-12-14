@@ -2,6 +2,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Hero } from "@/components/home/Hero";
 import { ArticleGrid } from "@/components/home/ArticleGrid";
+import { InterviewCard } from "@/components/home/InterviewCard";
 
 // Import assets
 import heroImg from "@assets/stock_images/modern_minimalist_ar_95e68022.jpg";
@@ -100,8 +101,8 @@ export default function Home() {
   ];
 
   const newsArticles = [
-     { id: "n1", image: heroImg, category: "News", date: "15 Dec 2025", title: "Interview with Architect Cheng Tsung Feng of Cheng Tsung Feng Design Studio", link: "#" },
-     { id: "n2", image: jewelryImg, category: "News", date: "14 Dec 2025", title: "Interview with Architect Shabna K of Zero Studio", link: "#" },
+     { id: "n3", image: heroImg, category: "News", date: "15 Dec 2025", title: "Flying into the Future: Most Futuristic Airports Designed Around the World", link: "#" },
+     { id: "n4", image: jewelryImg, category: "News", date: "14 Dec 2025", title: "Mukesh Ambani House: A Detailed Look at the Structural Grandeur", link: "#" },
   ];
 
   return (
@@ -127,21 +128,43 @@ export default function Home() {
           viewMoreLink="/most-visited"
         />
 
-        <ArticleGrid 
-          title="News" 
-          articles={newsArticles} 
-        />
+        {/* News Section with Interviews */}
+        <section className="container mx-auto px-4 mb-20">
+          <h2 className="text-3xl font-bold font-serif mb-8 text-[#333]">News</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+            <InterviewCard 
+              image={tropicalImg}
+              name="Cheng Tsung"
+              studio="FENG Design Studio"
+              title="An interview with Architect Cheng Tsung Feng of Cheng Tsung Feng Design Studio - The Jury of Tiny House 2025 Architecture Competition"
+              link="#"
+            />
+            <InterviewCard 
+              image={livingImg}
+              name="Shabna K"
+              studio="Zero Studio"
+              title="An interview with Architect Shabna K of Zero Studio - The Jury of Tiny House 2025 Architecture Competition"
+              link="#"
+            />
+          </div>
+          <ArticleGrid 
+            title="" 
+            articles={newsArticles} 
+          />
+        </section>
 
         <ArticleGrid 
           title="Architecture" 
           articles={architectureArticles} 
           viewMoreLink="/architecture"
+          columns={3}
         />
 
          <ArticleGrid 
           title="Interior" 
           articles={interiorArticles} 
           viewMoreLink="/interior"
+          columns={3}
         />
       </main>
       

@@ -1,5 +1,6 @@
 import { ArticleCard } from "./ArticleCard";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 interface Article {
   id: string;
@@ -14,14 +15,18 @@ interface ArticleGridProps {
   title: string;
   articles: Article[];
   viewMoreLink?: string;
+  columns?: 2 | 3;
 }
 
-export function ArticleGrid({ title, articles, viewMoreLink }: ArticleGridProps) {
+export function ArticleGrid({ title, articles, viewMoreLink, columns = 2 }: ArticleGridProps) {
   return (
     <section className="container mx-auto px-4 mb-20">
       <h2 className="text-3xl font-bold font-serif mb-8 text-[#333]">{title}</h2>
       
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-x-8 gap-y-12">
+      <div className={cn(
+        "grid grid-cols-1 gap-x-8 gap-y-12",
+        columns === 2 ? "md:grid-cols-2 lg:grid-cols-2" : "md:grid-cols-2 lg:grid-cols-3"
+      )}>
         {articles.map((article) => (
           <ArticleCard key={article.id} {...article} />
         ))}
